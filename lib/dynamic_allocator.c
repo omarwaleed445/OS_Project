@@ -138,6 +138,10 @@ void free_block(void *va)
 {
 	//TODO: [PROJECT'26.GM#1] DYNAMIC ALLOCATOR - [3] free_block
 	//Your code is here
+	if (va==NULL){
+		return ;
+	}
+	
 	struct BlockMetaData *element = va - META_DATA_SIZE;
 	uint8 level = element->level;
 	uint8 status = element->is_free;
